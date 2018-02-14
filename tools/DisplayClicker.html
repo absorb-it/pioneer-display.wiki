@@ -1,0 +1,492 @@
+<html>
+<head>
+<style>
+.display {
+    background-color: linen;
+    float:left;
+    margin: 14px;
+}
+.display tr td {
+    width: 7px;
+    padding: 0;
+}
+.display tr.thin td div {
+    height: 7px;
+}
+.display tr.height td div {
+    height: 21px;
+}
+.display td.selected {
+    background-color: red;
+}
+input {
+    width: 100px;
+    clear: both;
+}
+#result{
+    width: 600px;
+    content: "";
+    clear: both;
+    margin: 10px;
+}
+#resultLabel {
+    width: 900px;
+    content: "";
+    clear: both;
+    margin: 10px;
+}
+button {
+    float: left;
+    margin: 10px;
+}
+</style>
+<head/>
+<script type="text/javascript">
+    var lfdNr = 0;
+
+    window.onload = function(){
+        var tables = document.getElementsByClassName("display");
+        for (var h = 0; h < tables.length; h++) {
+            var table = tables[h];
+            for (var i = 0; i < table.rows.length; i++) {
+                for (var j = 0; j < table.rows[i].cells.length; j++)
+                table.rows[i].cells[j].onclick = function () {
+                    toggleStatus(this);
+                };
+            }
+        }
+        document.getElementById("dot").onclick = function () {
+                    toggleStatus(this);
+                };
+        document.getElementById("dcolon").onclick = function () {
+                    toggleStatus(this);
+                };
+        document.getElementById("arrow").onclick = function () {
+                    toggleStatus(this);
+                };
+    }
+    
+    function toggleStatus(tableCell) {
+        if (tableCell.className == "selected")
+            tableCell.className = ""
+        else
+            tableCell.className = "selected"
+        calcAll();
+    }
+    
+    function calcAll() {
+        var currentPosition = 0;
+        var tables = document.getElementsByClassName("display");
+        var resultValue = "";
+        for (var h = 0; h < tables.length; h++) {
+            var table = tables[h];
+            currentPosition++;
+            var itemValue = 0;            
+            if (parseInt(table.getAttribute("pos")) != currentPosition)
+                alert("wrong order of items");
+                
+//             var offset = Math.pow(2,16*(tables.length - currentPosition));
+                
+            for (var i = 0; i < table.rows.length; i++) {
+                for (var j = 0; j < table.rows[i].cells.length; j++)
+                    if (table.rows[i].cells[j].className == "selected")
+                        itemValue += parseInt(table.rows[i].cells[j].getAttribute("val"));
+            };
+            resultValue += "0x" + ("000" + itemValue.toString(16)).slice (-4) + ",";
+        }
+        var extraValue = 0;
+        if (document.getElementById("dot").checked)
+            extraValue += 1;
+        if (document.getElementById("dcolon").checked)
+            extraValue += 2;
+        if (document.getElementById("arrow").checked)
+            extraValue += 4;
+        resultValue += "0x" + ("000" + extraValue.toString(16)).slice (-4) + ",";
+        document.getElementById("result").value = resultValue;
+    }
+    
+    function clearAll() {
+        var tables = document.getElementsByClassName("display");
+        for (var h = 0; h < tables.length; h++) {
+            var table = tables[h];
+            for (var i = 0; i < table.rows.length; i++) {
+                for (var j = 0; j < table.rows[i].cells.length; j++)
+                    table.rows[i].cells[j].className = ""
+            };
+        }
+        document.getElementById("result").value = "";
+        document.getElementById("dot").checked = "";
+        document.getElementById("dcolon").checked = "";
+        document.getElementById("arrow").checked = "";
+    }
+
+    function takeoverValue() {
+        calcAll(); //just to be sure
+        if (lfdNr)
+            document.getElementById("resultLabel").value += "\n"
+        document.getElementById("resultLabel").value += lfdNr++ + ": " + document.getElementById("result").value;
+    }
+</script>
+ <body>
+
+ <table class="display" pos="1" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="2" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="3" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="4" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="5" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="6" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="7" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="8" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="9" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="10" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="11" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="12" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <table class="display" pos="13" border="1" style="cursor: pointer; border-collapse: collapse;">
+   <tr class="thin">
+    <td class="A" val="1" colspan="10"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="F" val="2" colspan="2"><div/></td>
+    <td class="H" val="4" colspan="2"><div/></td>
+    <td class="J" val="8" colspan="2"><div/></td>
+    <td class="K" val="16" colspan="2"><div/></td>
+    <td class="B" val="32" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="G1" val="64" colspan="5"><div/></td>
+    <td class="G2" val="128" colspan="5"><div/></td>
+   </tr>
+   <tr class="height">
+    <td class="E" val="256" colspan="2"><div/></td>
+    <td class="N" val="512" colspan="2"><div/></td>
+    <td class="M" val="1024" colspan="2"><div/></td>
+    <td class="L" val="2048" colspan="2"><div/></td>
+    <td class="C" val="4096" colspan="2"><div/></td>
+   </tr>
+   <tr class="thin">
+    <td class="D" val="8192" colspan="10"><div/></td>
+   </tr>
+  </table>
+
+  <label><input id="dot"  type="checkbox" name="dot">dot</label>
+  <label><input id="dcolon" type="checkbox" name="dcolon">double-colon</label>
+  <label><input id="arrow" type="checkbox" name="arrow">arrow</label>
+
+  <textarea id="result" rows="2" cols="50"></textarea>
+  <button onclick="clearAll(this);">clear displays</button>
+  <button onclick="takeoverValue(this);">takeover value</button>
+  <textarea id="resultLabel" rows="50" cols="150"></textarea>
+ </body>
+</html>
