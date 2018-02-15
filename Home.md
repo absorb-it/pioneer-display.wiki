@@ -1,5 +1,8 @@
 # pioneer remote display for DEH-X7800DAB
-[[images/pioneer_remote.jpg]]
+
+[[images/pioneer.jpg|height=150px]]
+[[images/pioneer_remote.jpg|height=150px]]
+
 ## howto use the library
 Checkout the git directory, you will find some main.c with pseudo code. Anybody who is used to develop with STMCube for STM32 should be able to use this, others will have to find the way to configure their hardware for SPI support (SPI_POLARITY_HIGH, SPI_FIRSTBIT_LSB just by definition of this library).
 
@@ -25,15 +28,17 @@ For the display I used some [Nucleo STM32-L476RG board](http://www.st.com/en/eva
 ### pioneer radio display hardware control
 The first step to figure out howto connect a display is to turn apart the whole radio. Once you open the display, you will see two [Multi-function Segment Drivers BU97540KV](http://rohmfs.rohm.com/en/products/databook/datasheet/ic/driver/lcd_segment/bu97540kv-m-e.pdf) on this board.
 
-[[images/display.jpg]]
+[[images/display.jpg|height=100px]]
+[[images/pin_belegung.jpg|height=100px]]
 
 While reading the complete documentation, you can see that this chip is connected via SPI and can run in 2-chip Master+Slave mode. Perfect. Some measurements later I had the right pins sorted out and a wire connected to a test stm32 board. In the image you can see the relevant contacts, the descriptions in this image have to be mapped to the contact tip, not the board
 
-Display-Connector:
-[[images/pin_belegung.jpg]]
+[[images/board_topside.jpg|height=300px]]
+[[images/board_backside.jpg|height=300px]]
 
-Motherboard-Connector:
-[[images/display_conn.jpg]]
+[[images/display_conn.jpg|height=100px]]
+[[images/radio_on_conn.jpg|height=100px]]
+[[images/remote_conn.jpg|height=100px]]
 
 As you can see, only SPI and SCK are connected, I only like to read the display data, not to modify it. In the current version I will connect the Src-Pin as well to be able to switch the radio on and off via the remote control.
 
@@ -42,6 +47,8 @@ So, we can connect now our Microcontroller directly to these pins, to improve th
 ## how I did the reverse engineering
 
 After this was done, the puzzling about interpreting the datastream started. It was not easy to make sense out of the data. At the beginning I used mainly static data (like the settings menu) and compared the changes in it visually with the complete dataset out trough `void deh7800_printDataOverview(void)`.
+
+[[images/display_debug.jpg|height=300px]]
 
 But this didn't helped on the long run, therefore I implemented a website with the display parts to be able to click all elements on or off as I liked ([DisplayClicker.html](//raw.githubusercontent.com/wiki/absorb-it/pioneer-display/tools/DisplayClicker.html)). Beside I let it calculate some dataset out of the current settings, just a combination of all data how I would have implemented to control.
 
